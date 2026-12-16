@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FayD 的海边小站</title>
+  <meta name="description" content="你好，我是 FayD。这里有我的随笔和小作品。来听一会儿海浪，写一张可以带走的明信片。">
+  <meta name="theme-color" content="#fbfcfa">
+  <meta property="og:title" content="FayD 的海边小站">
+  <meta property="og:description" content="来吹吹海风，写一张可以带走的明信片。">
+  <meta property="og:image" content="https://yufeid37-pixel.github.io/FayD/media/sea.webp">
+  <link rel="icon" type="image/svg+xml" href="media/cat.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="home">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="m3 6 8 6q1 .8 2 0l8-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4l2 3m0-5v5h-5M20 13a8 8 0 0 1-14 4l-2-3m0 5v-5h5"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 20l5-1L21 7l-4-4L5 15Zm10-14 4 4"/></symbol>
+    <symbol id="waves" viewBox="0 0 24 24"><path d="M2 8q2.5-4 5 0t5 0 5 0 5 0M2 15q2.5-4 5 0t5 0 5 0 5 0"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap bar">
+      <a href="#home" class="wordmark" aria-label="FayD 首页"><img src="media/cat.svg" alt="" width="43" height="43"><span>FayD</span></a>
+      <nav aria-label="主导航">
+        <a href="#home" aria-current="page">首页</a>
+        <a href="#works">作品</a>
+        <a href="#notes">随笔</a>
+        <button data-open="about">关于我</button>
+      </nav>
+      <button class="listen" data-toggle-audio aria-pressed="false" aria-label="播放海浪声">
+        <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span data-state>听海</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="intro">
+      <img class="scene" id="coast" src="media/sea.webp" width="1920" height="819" alt="系着红围巾的白猫坐在开满小花的石墙上，望着海面上的帆船。远处的山坡上有一座灯塔。" fetchpriority="high">
+      <div class="wrap welcome">
+        <h1 id="intro">你好，我是 <span>FayD<svg class="underline" viewBox="0 0 210 22" aria-hidden="true"><path d="M4 18Q79-1 199 6Q209 7 206 12Q123 6 4 21Z"/></svg><svg class="rays" viewBox="0 0 51 51" aria-hidden="true"><path d="M5 23 10 5m10 24L36 11m-8 32 18-6"/></svg></span></h1>
+        <p>写点文字，做些小玩意儿，<span>偶尔在这里吹吹海风。</span></p>
+        <button class="primary write" data-open="postcard"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg>写张明信片</button>
+      </div>
+    </section>
+    <section id="recent" class="wrap recent" aria-labelledby="latest">
+      <div class="section-bar">
+        <h2 id="latest">最近更新
+          <svg class="plane" viewBox="0 0 104 44" aria-hidden="true">
+            <path d="M2 27C22 44 51 27 39 18S20 47 70 23" stroke="#6596ad" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 5" fill="none"/>
+            <g stroke="#2e668e" stroke-width="1.6" stroke-linejoin="round" fill="#f7fcff"><path d="M67 15 100 4 88 33l-7-11Z"/><path fill="#9cd8f3" d="m81 22-3 6-2-9 24-15Z"/><path d="m78 28 6-3"/></g>
+          </svg>
+        </h2>
+        <div class="filters" role="group" aria-label="筛选最近更新">
+          <button data-filter="all" aria-pressed="true">全部</button>
+          <button data-filter="works" aria-pressed="false">作品</button>
+          <button data-filter="notes" aria-pressed="false">随笔</button>
+        </div>
+      </div>
+      <div class="entries">
+        <button class="entry" data-category="works" data-open="postcard">
+          <span class="cover"><span class="art letter"></span></span>
+          <span class="meta"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg>作品</span>
+          <strong>海边明信片</strong>
+          <span class="desc">挑一句话，配一片海，存进相册。</span>
+        </button>
+        <button class="entry" data-category="works" data-open="tide">
+          <span class="cover"><span class="art boat"></span></span>
+          <span class="meta"><svg class="ico" aria-hidden="true"><use href="#waves"/></svg>作品</span>
+          <strong>听一会儿海</strong>
+          <span class="desc">把浪声调到刚好，给自己几分钟。</span>
+        </button>
+        <button class="entry" data-category="notes" data-open="story">
+          <span class="cover"><span class="art pen"></span></span>
+          <span class="meta note"><svg class="ico" aria-hidden="true"><use href="#pencil"/></svg>随笔</span>
+          <strong>从四个字母开始</strong>
+          <span class="desc">给这间小站写的第一篇开场白。</span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 FayD</span><a href="#home">回到顶部</a></footer>
+
+  <dialog id="postcard" aria-labelledby="card-title">
+    <div class="content">
+      <button class="x" aria-label="关闭明信片" data-close><svg class="ico"><use href="#close"/></svg></button>
+      <h2 id="card-title">海边明信片</h2>
+      <canvas id="print" width="1600" height="1040" role="img" aria-label="明信片预览"></canvas>
+      <img alt="生成的海边明信片" id="result" hidden>
+      <div class="field-head"><label for="message">写给想念的人</label><span id="count"></span></div>
+      <textarea id="message" rows="2" placeholder="写一句想说的话…" aria-describedby="count privacy"></textarea>
+      <div class="actions">
+        <button class="secondary" id="next-line"><svg class="ico" aria-hidden="true"><use href="#shuffle"/></svg>换一句</button>
+        <a class="primary" id="download" download="FayD-海边明信片.jpg" aria-disabled="true"><svg class="ico" aria-hidden="true"><use href="#save"/></svg>保存图片</a>
+      </div>
+      <p id="privacy" class="small">文字只在当前页面处理，不会上传。</p>
+    </div>
+  </dialog>
+  <dialog id="tide" aria-labelledby="tide-title">
+    <div class="content player">
+      <button class="x" aria-label="关闭播放器设置" data-close><svg class="ico"><use href="#close"/></svg></button>
+      <h2 id="tide-title">听一会儿海</h2>
+      <div class="art boat illustration"></div>
+      <div class="player-line"><button class="primary" data-toggle-audio aria-pressed="false"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-state>播放</span></button>
+      <label for="volume">音量</label><input id="volume" type="range" min="0" max="100" value="40"></div>
+      <div class="timer" role="group" aria-label="自动暂停">
+        <button data-time="0" aria-pressed="true">不定时</button>
+        <button data-time="5" aria-pressed="false">5 分钟</button>
+        <button data-time="15" aria-pressed="false">15 分钟</button>
+        <button data-time="30" aria-pressed="false">30 分钟</button>
+      </div>
+      <p class="small" id="remaining">海浪声由浏览器实时合成。</p>
+    </div>
+  </dialog>
+  <dialog id="story" aria-labelledby="story-title">
+    <article class="content reading">
+      <button class="x" aria-label="关闭随笔" data-close><svg class="ico"><use href="#close"/></svg></button>
+      <h2 id="story-title">从四个字母开始</h2>
+      <p class="byline">FayD&emsp;·&emsp;2026 年 12 月 16 日</p>
+      <div class="art pen illustration"></div>
+      <p>给这个网站想名字的时候，我只确定了一件事。那个小写的 y 后面，要跟一个大写的 D。</p>
+      <p>FayD。四个字母放在一起，就像在一本新本子的扉页上签了名。后面全是白纸，可以写得很慢。</p>
+      <p>最初想往这里放的东西可多了。文章、作品、收藏，还有一些点开就能玩的小东西。可要是把那些空抽屉都摆出来，你第一次来的时候，能带走什么呢？</p>
+      <p>所以先做了张明信片。画里有只背对着你的白猫。风从海面吹来，把它的红围巾吹到了右边。</p>
+      <p>你可以在下面写一句话。要是今天刚好没什么可说的，就把这片海带走吧。</p>
+      <button class="primary" data-open="postcard"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg>去写明信片</button>
+    </article>
+  </dialog>
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="content reading">
+      <button class="x" aria-label="关闭介绍" data-close><svg class="ico"><use href="#close"/></svg></button>
+      <img class="avatar" src="media/cat.svg" width="65" height="65" alt="">
+      <h2 id="about-title">你好，我是 FayD。</h2>
+      <p>这是我用自然语言和代码一起搭起来的海边小站。这里会慢慢收下我写的随笔、做的小作品，还有一路上碰到的有趣想法。</p>
+      <p>第一次来，可以听一会儿海，或者带走一张自己写的明信片。谢谢你来看我。</p>
+      <button class="secondary" data-open="story">读第一篇随笔</button>
+    </div>
+  </dialog>
+  <div class="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
