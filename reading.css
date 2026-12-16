@@ -1,0 +1,52 @@
+.brand{-webkit-touch-callout:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.brand.holding{animation:fay-hold .76s ease-out both}
+@keyframes fay-hold{to{filter:drop-shadow(0 1px 5px white) drop-shadow(0 0 12px #81defc);transform:scale(1.035)}}
+.portrait-next img{inset:0;transform:none;width:100%;height:100%;object-fit:cover;object-position:center}
+.portrait-next:disabled{cursor:default}
+.portraits .photo-choices button{min-height:24px}
+.portraits .photo-choices.dense button{width:clamp(19px,5.9vw,27px)}
+.name-text{display:block;font:italic clamp(19px,calc(var(--u)*5.8),56px)/1.17 "Segoe Script","Snell Roundhand",STKaiti,KaiTi,serif;white-space:nowrap;letter-spacing:.02em;width:100%}
+.tall .name-text{width:100%;text-align:center;font-size:clamp(24px,4.6vh,40px)}
+.name-text[data-long="true"]{font-size:clamp(15px,calc(var(--u)*3),30px);overflow-wrap:anywhere;white-space:normal}
+.tall .name-text[data-long="true"]{font-size:clamp(16px,2.6vh,23px)}
+.identity dd.filled{font-family:Georgia,var(--song);font-size:.93em;letter-spacing:.045em;white-space:nowrap}
+.identity dd.compact{font-size:.78em;letter-spacing:.01em}
+.identity dd.small{font-size:.64em;letter-spacing:0}
+.tall dl>div:has(dd.filled){padding-right:3%}
+#manage{width:min(90vw,430px);max-width:none;max-height:92dvh;overscroll-behavior:contain;padding:24px clamp(21px,5vw,34px) 25px;border:none;border-radius:28px;color:var(--ink);background:var(--paper);box-shadow:var(--edge);font:16px/1.7 var(--song);backdrop-filter:blur(26px)}
+#manage::backdrop{background:#17406155;backdrop-filter:blur(7px)}
+#manage[open]{animation:glide .46s ease-out}
+html:has(#manage[open]){overflow:hidden}
+.manage-top,#manage .gate-links a,#film-pages{display:flex;align-items:center}
+.manage-top{justify-content:space-between}
+#manage-title{margin:0;font-size:23px;font-weight:400;letter-spacing:.11em}
+#manage p{margin:10px 0 0}
+#manage .hint{font-size:14px;line-height:1.7;color:#385e70}
+#manage .ink{justify-content:center;height:42px}
+#manage .gate-links{margin:20px 0 17px;display:grid;gap:11px}
+#manage .gate-links a{position:relative;justify-content:center;gap:14px;background:linear-gradient(118deg,#ffffffc9,#f8fdff68);padding:16px 14px;box-shadow:inset 0 0 0 1px #fffd,0 4px 14px #477e910f;border-radius:18px;line-height:1.4;font-size:17px;letter-spacing:.06em}
+#manage .gate-links a:is(:focus-visible,:hover){background:white}
+#manage .gate-links svg,#film-pages svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+#manage .gate-links svg{position:absolute;left:7%}
+#cinema.catalog{width:min(92vw,940px)}
+#cinema.catalog .desk{padding:clamp(18px,3vw,36px) clamp(22px,4vw,52px)}
+.reading{display:flex;gap:clamp(25px,5vw,56px);align-items:center;padding:clamp(22px,4vh,39px) 0}
+.reading[data-side="last"]{flex-direction:row-reverse}
+#cover{width:auto;max-width:38%;max-height:49dvh;object-fit:contain;border-radius:5px;box-shadow:0 0 0 4px #fff9,0 8px 20px #15364a29}
+.review-text{min-width:0;flex:1}
+#film-name{font-weight:400;font-size:clamp(23px,2.8vw,34px);margin:0 0 .8em;letter-spacing:.05em;overflow-wrap:anywhere}
+#comment{max-height:39dvh;overflow:auto;white-space:pre-wrap;line-height:1.95;letter-spacing:.035em;overflow-wrap:anywhere;scrollbar-width:thin;padding-right:4px}
+#comment[data-face="kai"]{font-family:STKaiti,KaiTi,"Kaiti SC",FangSong,cursive}
+#comment[data-face="hei"]{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+#film-pages{justify-content:center;gap:13px;font:italic 16px/1.5 Georgia,serif}
+#film-pages .ink{width:44px;height:44px}
+@media(max-width:519px),(max-aspect-ratio:4/5){
+  .reading{flex-direction:column;gap:23px;padding:20px 0 12px}
+  .reading[data-side="last"]{flex-direction:column-reverse}
+  #cover{max-width:72%;max-height:34dvh}
+  .review-text{width:100%}
+  #comment{max-height:none;font-size:16px}
+  #film-name{margin-bottom:.48em}
+  #cinema.catalog .cinema-head{position:sticky;top:-18px;padding:5px 6px 5px 12px;margin-inline:-12px;z-index:2;background:#e8f6ffed;border-radius:12px}
+  #cinema.catalog .close-film{margin-right:0}
+}

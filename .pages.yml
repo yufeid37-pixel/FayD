@@ -1,0 +1,84 @@
+media:
+  input: uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp, avif, gif]
+  maxsize: 10MB
+  rename: random
+
+content:
+  - name: profile
+    label: 个人资料与照片
+    type: file
+    path: content/profile.json
+    fields:
+      - name: nickname
+        label: 昵称
+        type: string
+        required: true
+        description: 公开展示的名字。左上角的 FayD 站名保持不变。
+        options: { maxlength: 14 }
+      - name: birthday
+        label: 生日
+        type: string
+        description: 可以只写月和日，留空显示横线。
+        options: { maxlength: 10 }
+      - name: zodiac
+        label: 星座
+        type: string
+        options: { maxlength: 8 }
+      - name: personality
+        label: 性格
+        type: string
+        options: { maxlength: 10 }
+      - name: photos
+        label: 首页照片
+        type: image
+        description: 第一张用作封面，可调整顺序。图片上传就会进入公开仓库，请先裁好并移除位置等信息。
+        required: true
+        options:
+          multiple: { max: 6 }
+          unique: true
+  - name: cinema
+    label: 电影手记
+    type: file
+    path: content/cinema.json
+    fields:
+      - name: films
+        label: 我的电影
+        description: 第一部会先展示。未保存的文字草稿只保留在这个浏览器，点 Save 后整份片单将公开。
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: 电影名称
+            type: string
+            required: true
+            options: { maxlength: 160 }
+          - name: poster
+            label: 电影海报
+            type: image
+            description: 可选。上传后图片会进入公开仓库，只上传适合公开的图片。
+          - name: note
+            label: 我的见解
+            type: text
+            description: 支持换行，段落会原样保留。
+          - name: face
+            label: 影评字体
+            type: select
+            default: song
+            options:
+              values:
+                - { value: song, label: 宋体 }
+                - { value: kai, label: 楷体 }
+                - { value: hei, label: 黑体 }
+          - name: position
+            label: 海报位置
+            type: select
+            default: first
+            options:
+              values:
+                - { value: first, label: 电脑左侧 · 手机上方 }
+                - { value: last, label: 电脑右侧 · 手机下方 }
