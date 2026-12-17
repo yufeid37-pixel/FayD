@@ -62,7 +62,10 @@
     }catch{return ''}
   };
   async function load(name){
-    const response=await fetch(new URL('content/'+name+'.json',root),{cache:'no-store',credentials:'omit'});
+    const url=new URL('content/'+name+'.json',root);
+    // Keep a shared cache key for visitors, but don't reuse pre-publish data for minutes.
+    if(name==='profile')url.searchParams.set('v',Math.floor(Date.now()/10000));
+    const response=await fetch(url,{cache:'no-store',credentials:'omit'});
     if(!response.ok)throw Error('Content unavailable');
     return response.json();
   }
@@ -133,7 +136,30 @@
       dd.classList.toggle('compact',length>4);dd.classList.toggle('small',length>5.7);
     });
     const images=(Array.isArray(data.photos)?data.photos:[data.photos]).map(imagePath).filter(Boolean).slice(0,6);
-    if(images.length)gallery(images);
+    if(images.length&&(images.length!==photos.length||images.some((src,i)=>photos[i].src!==src)))gallery(images);
+  }
+  // Returning from the editor can precede publication. Only recheck the small
+  // profile file. Leave the current photo and any open movie review in place.
+  let profileRequest=0,lastProfile,checks=[];
+  async function checkProfile(){
+    const request=++profileRequest;
+    try{
+      const data=await load('profile');
+      if(request!==profileRequest)return;
+      const key=JSON.stringify(data);
+      if(key===lastProfile)return;
+      profile(data);
+      lastProfile=key;
+    }catch{
+      if(request===profileRequest&&!photos.length)byId('photo-caption').textContent='资料暂时无法加载，请刷新页面。';
+    }
+  }
+  function watchProfile(){
+    checks.forEach(clearTimeout);
+    checks=[];
+    if(document.hidden)return;
+    checkProfile();
+    checks=[35000,75000].map(delay=>setTimeout(checkProfile,delay));
   }
   const area=byId('interests'),movie=byId('movies');
   const sync=()=>{movie.disabled=area.getAttribute('aria-hidden')!=='false'};
@@ -165,11 +191,8 @@
     byId('published').hidden=!films.length;$('.coming').hidden=!!films.length;
     $('.coming p').textContent='影评待续';showFilm(0);
   }
-  const refresh=()=>{
+  const refreshFilms=()=>{
     const now=++ticket;
-    load('profile').then(data=>{if(now===ticket)profile(data)}).catch(()=>{
-      if(!photos.length)byId('photo-caption').textContent='资料暂时无法加载，请刷新页面。';
-    });
     load('cinema').then(data=>{if(now===ticket)setFilms(data)}).catch(()=>{
       if(!films.length)$('.coming p').textContent='影评暂时无法加载，请刷新重试。';
     });
@@ -181,6 +204,8 @@
     if(e.key==='ArrowRight')showFilm(position+1);
   });
   movie.onclick=()=>{cinema.showModal();cinema.scrollTop=0};
-  window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
-  refresh();
+  document.addEventListener('visibilitychange',watchProfile);
+  window.addEventListener('pageshow',e=>{if(e.persisted){watchProfile();refreshFilms()}});
+  watchProfile();
+  refreshFilms();
 })();
