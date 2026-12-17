@@ -7,7 +7,8 @@
   <title>FayD · 个人主页</title>
   <meta name="description" content="FayD 的个人主页，生活照片与电影手记。">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-V8HFcyGQm3xxRrcMUqLmstyqUHB6ge6BzklNiih47mA='; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-V8HFcyGQm3xxRrcMUqLmstyqUHB6ge6BzklNiih47mA='; base-uri 'none'; form-action 'none'">
+  <link rel="preload" href="media/profile.woff" as="font" type="font/woff" crossorigin>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTYzNjUxIiBzdHJva2Utd2lkdGg9IjIuMzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHBhdGggZD0ibTEyIDM0IDMgNnE4IDQgMTctLjVsMy01LjUtMTIgMVoiIGZpbGw9IiM4MmE4YzIiLz4KICA8cGF0aCBkPSJNMzMgMzdxNi00IDEyLTFsLTUgMiAzIDRxLTcgMS0xMC01WiIgZmlsbD0iIzgyYThjMiIvPgogIDxwYXRoIGQ9Ik04IDE5UTYgMTMgOSA1cTEtMiAxMCA2IDUtMS42IDEwIDAgOS04IDEwLTYgMyA5IDEgMTVjNSAxMC0yIDE2LTE2IDE2UzMgMzAgOCAxOVoiIGZpbGw9IiNmOWZjZmYiLz4KICA8cGF0aCBkPSJtMTEgMTUgLjQtNiA0LjMgNHptMjYgMC0uNy02LTQgNHoiIGZpbGw9IiNkZGJhYjkiIHN0cm9rZT0ibm9uZSIvPgogIDxwYXRoIGQ9Im0xNiAyMSAuMSAybTE1LTJ2Mm0tMTEgM3ExIDMgNCAuMyAyIDIuNiA0LS4zbS01LTFoMmwtMSAxWk0yIDIzbDggMm0tNyA1IDctMm0zNi01LTggMm03IDUtNy0yIi8+Cjwvc3ZnPgo=">
   <style>*{box-sizing:border-box}
 html{scrollbar-width:none;overflow-x:clip;overflow-anchor:none;background:#c1dcea;color:#1e424c}
@@ -56,8 +57,7 @@ dl>div{display:grid;grid-template-columns:43% 57%;align-items:center;position:re
 dl>div:not(:last-child):after{content:"";position:absolute;width:100%;bottom:0;height:1px;background:linear-gradient(90deg,#ffffffc4,transparent 26%,transparent 42%,#ffffffbf 45%,#ffffff7a 94%,transparent)}
 dt,dd{font-weight:400;line-height:1;text-shadow:0 1px 1px #fff6;letter-spacing:.125em}
 dt svg,h2 svg,button span svg{display:block;height:1em;width:auto}
-dd{font-family:Georgia,"Times New Roman",serif;color:#496973;letter-spacing:.07em}
-dd[lang]{font-size:.94em;color:#234751;letter-spacing:.108em}
+dd{font-family:Georgia,"Times New Roman",serif;font-size:.94em;color:#234751;letter-spacing:.108em;white-space:nowrap}
 .reveal{width:100%;height:var(--depth);display:flex;align-items:center;justify-content:center;opacity:var(--show);transform:translateY(calc((1 - var(--show)) * 20px))}
 .reveal h2{display:flex;align-items:center;justify-content:center;gap:1em;margin:0;color:#30555d;font-size:calc(3.1 * var(--u));font-weight:400}
 .reveal h2:before,.reveal h2:after{content:"";height:1px;width:3.6em;background:linear-gradient(to right,transparent,#8fb9c3 91%,transparent);box-shadow:0 1px 1px #ffffff60}
@@ -191,7 +191,7 @@ body:has(#cinema[open]) :is(.glass,.scroll-cue,#water,.scene header){opacity:0}
 }
 @media(prefers-reduced-motion:reduce){.scene *,#cinema *{transition:none!important}}
 </style>
-  <link rel="stylesheet" href="reading.css">
+  <link rel="stylesheet" href="reading.css?v=3">
   <script src="reading.js?v=2" defer></script>
 </head>
 <body>

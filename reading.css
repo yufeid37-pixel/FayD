@@ -9,10 +9,10 @@
 .tall .name-text{width:100%;text-align:center;font-size:clamp(24px,4.6vh,40px)}
 .name-text[data-long="true"]{font-size:clamp(15px,calc(var(--u)*3),30px);overflow-wrap:anywhere;white-space:normal}
 .tall .name-text[data-long="true"]{font-size:clamp(16px,2.6vh,23px)}
-.identity dd.filled{font-family:Georgia,var(--song);font-size:.93em;letter-spacing:.045em;white-space:nowrap}
+@font-face{font-family:"FayD Profile";src:url("media/profile.woff") format("woff");font-display:swap;font-weight:400}
+.identity dd.filled{font-family:"FayD Profile",Georgia,"Times New Roman",var(--song);letter-spacing:.085em;font-variant-numeric:lining-nums}
 .identity dd.compact{font-size:.78em;letter-spacing:.01em}
 .identity dd.small{font-size:.64em;letter-spacing:0}
-.tall dl>div:has(dd.filled){padding-right:3%}
 #manage{width:min(90vw,430px);max-width:none;max-height:92dvh;overscroll-behavior:contain;padding:24px clamp(21px,5vw,34px) 25px;border:none;border-radius:28px;color:var(--ink);background:var(--paper);box-shadow:var(--edge);font:16px/1.7 var(--song);backdrop-filter:blur(26px)}
 #manage::backdrop{background:#17406155;backdrop-filter:blur(7px)}
 #manage[open]{animation:glide .46s ease-out}
