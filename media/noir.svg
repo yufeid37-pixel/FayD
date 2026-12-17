@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" preserveAspectRatio="xMidYMid slice">
+  <title>暮色里通往洛杉矶的山路</title>
+  <defs>
+    <linearGradient id="sky" x2=".23" y2="1">
+      <stop stop-color="#173756"/><stop offset=".33" stop-color="#42608b"/><stop offset=".57" stop-color="#afa9c0"/><stop offset=".72" stop-color="#efc9bd"/><stop offset="1" stop-color="#628ab2"/>
+    </linearGradient>
+    <linearGradient id="fog">
+      <stop stop-color="#daeefd"/><stop offset=".2" stop-color="#dceefe"/><stop offset=".36" stop-color="#dfedf5" stop-opacity=".87"/><stop offset=".65" stop-color="#b4d5ee" stop-opacity=".15"/><stop offset="1" stop-color="#6995b3" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff9e2"/><stop offset=".09" stop-color="#fff5d4" stop-opacity=".9"/><stop offset=".38" stop-color="#fff1c4" stop-opacity=".29"/><stop offset="1" stop-color="#fff1c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="asphalt" x2=".8" y2="1">
+      <stop stop-color="#6284ae"/><stop offset="1" stop-color="#243f60"/>
+    </linearGradient>
+    <pattern id="stars" width="141" height="89" patternUnits="userSpaceOnUse" fill="#fff">
+      <circle cx="54" cy="12" r=".47"/><circle cx="103" cy="77" r=".54"/><circle cx="83" cy="38" r=".6"/><circle cx="38" cy="33" r=".72"/><circle cx="7" cy="69" r=".9"/>
+    </pattern>
+    <pattern id="lights" width="93" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+      <path stroke="#ffe3b3" stroke-dasharray="1 4 1.3 1.8 2 6 1 2" stroke-linecap="round" d="M0 3h65m6 0h20M12 14h41m16 0h19"/>
+      <path stroke="#e3fcff" stroke-dasharray=".4 3 1 5" stroke-linecap="round" d="M18 6h71M0 12h32m11-3h20"/>
+      <circle cx="14" cy="6" r="1.4" fill="#ffbd8c"/><circle cx="69" cy="8" r=".94" fill="#fff9e9"/>
+    </pattern>
+    <pattern id="windows" width="9" height="15" patternUnits="userSpaceOnUse">
+      <path stroke="#ffe6c9" stroke-width="1.2" d="M1 2h1m2 0h1M4 5h1M1 8h1m4 4h1"/>
+    </pattern>
+    <path id="towers" d="M503 195v-25h9v-9h8v22h5v-33h10v26h4v-11h6v-32h3v-6h5v7h2v32h5v-17h10v12h6v-45h3v-8h2v8h4v53h5v-14h12v-16h9v39h7v-31h13v22h6v-11h7v18h6v-8h8v22z"/>
+    <g id="palm" fill="#112c49">
+      <path d="M-3 130Q4 61 -1 5L2 1Q6 65 3 130Z"/>
+      <path d="M0 0Q-14-24-36-10Q-19-15-15-8L-8-6Q-33-12-43 11L-28 1L-27 4L-20-1L-19 3Q-15 0-7 1Q-30 6-23 31L-19 19L-17 20L-15 13L-12 14L-7 8L-6 13L0 5Q-5 17 5 27L4 9L12 15L10 10L21 24L20 18L26 22Q21 3 8 3L19 5L20 3L28 8L28 6L42 12Q33-8 9-2Q21-9 30-6L27-9L38-8Q18-21 4-6L9-15L7-15L14-23Q1-21 0-10Q-7-22-21-20Q-6-12 0 0Z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h900v310H0z"/>
+  <path fill="url(#stars)" opacity=".65" d="M0 0h900v124H0z"/>
+  <circle cx="706" cy="59" r="77" fill="url(#glow)" opacity=".58"/>
+  <circle cx="706" cy="59" r="17" fill="#fffae7"/>
+  <path d="M390 144Q510 94 640 91T930 42M485 132Q571 101 794 72" fill="none" stroke="#fff4fa" opacity=".16" stroke-width="2"/>
+  <path fill="#6e81a0" opacity=".69" d="M200 112L391 142 474 122 518 145 575 127 629 139 695 121 721 128 775 117 871 129 900 108V244H0Z"/>
+  <path fill="#455d81" d="M0 185L309 136 404 139 445 165 480 158 561 186 621 170 661 166 734 146 801 141 900 120V273H0Z"/>
+  <use href="#towers" fill="#344d6e"/><use href="#towers" fill="url(#windows)" opacity=".72"/>
+  <path fill="#294564" d="M282 203Q476 169 573 178T900 153V290H282Z"/>
+  <path fill="url(#lights)" d="M370 208Q462 169 595 180T929 146V288H370Z"/>
+  <ellipse cx="641" cy="196" rx="110" ry="38" fill="url(#glow)" opacity=".21"/>
+  <path fill="#263d5c" d="M0 166L279 98Q363 155 412 161T633 233L800 310H0Z"/>
+  <path fill="#182f4d" d="M900 132L863 151 839 154 819 166 792 171 748 195 684 215 608 228 549 235 476 310H900Z"/>
+  <use href="#palm" transform="translate(850 40) rotate(6) scale(1.22)"/>
+  <use href="#palm" transform="translate(782 105) rotate(-6) scale(.68)"/>
+  <use href="#palm" transform="translate(814 88) scale(.77)"/>
+  <use href="#palm" transform="translate(407 102) scale(.64)"/>
+  <path fill="#0e2946" d="M0 179Q374 152 561 232L707 260 780 244 839 211 900 207V310H0Z"/>
+  <path fill="url(#asphalt)" d="M443 310C404 254 812 266 731 236C704 225 569 226 547 213C573 224 724 221 750 234C845 275 590 265 588 310Z"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M481 310C449 256 832 266 737 235C708 225 583 225 546 213" stroke="#f69e8b" stroke-width="1.6"/>
+    <path d="M507 310C491 258 838 264 742 235C714 225 599 224 546 213" stroke="#ffdbb8" stroke-width=".7"/>
+    <path d="M579 310C583 266 839 276 750 235" stroke="#cee7ff" stroke-width="2"/>
+    <path d="M663 225v-45q0-6-6-6h-9m134 67v-45q0-7-6-7h-10" stroke="#18324f" stroke-width="2"/>
+  </g>
+  <circle cx="648" cy="175" r="23" fill="url(#glow)"/><circle cx="766" cy="190" r="29" fill="url(#glow)"/>
+  <circle cx="648" cy="175" r="2.1" fill="#fffdf1"/><circle cx="766" cy="190" r="2.7" fill="#fffdf1"/>
+  <path fill="url(#fog)" d="M0 0h900v310H0z"/>
+</svg>

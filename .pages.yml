@@ -45,7 +45,7 @@ content:
     fields:
       - name: films
         label: 我的电影
-        description: 第一部会先展示。未保存的文字草稿只保留在这个浏览器，点 Save 后整份片单将公开。
+        description: 保存后整份手记会公开。填写《穆赫兰道》《蓝丝绒》或《唐人街》的中文片名，手记会自动出现在相应影片下。
         type: object
         list:
           collapsible:
@@ -61,6 +61,28 @@ content:
             label: 电影海报
             type: image
             description: 可选。上传后图片会进入公开仓库，只上传适合公开的图片。
+          - name: genre
+            label: 收录位置
+            type: select
+            default: auto
+            options:
+              values:
+                - { value: auto, label: 电影手记（自动匹配已有影片） }
+                - { value: neo-noir, label: 电影手记与新黑色电影 }
+          - name: year
+            label: 上映年份
+            type: string
+            options: { maxlength: 4 }
+          - name: director
+            label: 导演
+            type: string
+          - name: english
+            label: 外文片名
+            type: string
+          - name: keywords
+            label: 搜索关键词
+            type: string
+            description: 可写别名、主题等，用空格隔开。
           - name: note
             label: 我的见解
             type: text

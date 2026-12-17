@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#edf8fe">
+  <meta name="description" content="FayD 的影史索引与电影手记。从《穆赫兰道》走进新黑色电影。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>FayD · 影史索引</title>
+  <link rel="icon" href="media/cat.svg">
+  <link rel="preload" href="media/fayd-hand.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="cinema.css">
+  <script src="cinema.js" defer></script>
+</head>
+<body>
+<main id="cinema">
+<section class="lake" aria-labelledby="archive-title">
+  <header>
+    <svg class="water" viewBox="0 0 700 264" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="fd-mist" x1="0" x2="1" y1="0" y2=".8"><stop stop-color="#f4fbfe"/><stop offset=".6" stop-color="#cce6f3"/><stop offset="1" stop-color="#829ebc"/></linearGradient>
+        <linearGradient id="fd-surf" gradientUnits="userSpaceOnUse" x1="0" y1="59" x2="0" y2="141">
+          <stop stop-color="white"/><stop offset=".26" stop-color="white" stop-opacity=".92"/>
+          <stop offset=".66" stop-color="white" stop-opacity=".29"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="fd-haze" gradientUnits="userSpaceOnUse" x1="76" y1="0" x2="497" y2="0">
+          <stop stop-color="white" stop-opacity="0"/><stop offset=".17" stop-color="white" stop-opacity=".02"/>
+          <stop offset=".38" stop-color="white" stop-opacity=".19"/><stop offset=".74" stop-color="white" stop-opacity=".86"/><stop offset="1" stop-color="white"/>
+        </linearGradient>
+        <mask id="fd-into-mist" maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="144">
+          <rect width="700" height="144" fill="url(#fd-haze)"/>
+        </mask>
+        <mask id="fd-shore" maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="144">
+          <rect width="700" height="144" fill="url(#fd-surf)"/>
+        </mask>
+        <radialGradient id="fd-light"><stop stop-color="#fff"/><stop offset="1" stop-color="#f4ffff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="fd-morning">
+          <stop stop-color="#fffef6"/><stop offset=".2" stop-color="#fff8d9" stop-opacity=".96"/>
+          <stop offset=".49" stop-color="#ffedc2" stop-opacity=".53"/>
+          <stop offset=".77" stop-color="#fff3da" stop-opacity=".16"/><stop offset="1" stop-color="#fff9e6" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="fd-ray">
+          <stop stop-color="#fffee9" stop-opacity=".94"/><stop offset=".48" stop-color="#fff7df" stop-opacity=".56"/>
+          <stop offset=".84" stop-color="#fff4d3" stop-opacity=".12"/><stop offset="1" stop-color="#fff9de" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g mask="url(#fd-shore)">
+        <rect width="700" height="144" fill="url(#fd-mist)"/>
+        <ellipse cx="391" cy="72" rx="210" ry="93" fill="url(#fd-light)"/>
+        <g mask="url(#fd-into-mist)">
+          <path d="M-12 106 Q155 94 237 82 T340 71 L381 55 399 58 432 43 449 45 485 32 525 43 557 32 584 41 631 23 669 28 710 19V148H-12Z" fill="#7b9bb9" opacity=".23"/>
+          <path d="M-12 117 Q163 105 259 93 T383 70 L408 69 457 54 490 60 545 47 564 49 594 38 645 51 710 31V148H-12Z" fill="#587a9b" opacity=".25"/>
+        </g>
+        <path d="M-12 100Q219 105 357 79T710 61V148H-12Z" fill="#bce7f3" opacity=".8"/>
+        <g mask="url(#fd-into-mist)" stroke="#faffff" opacity=".75" fill="none" stroke-linecap="round">
+          <path d="M-12 121Q260 98 447 83T709 57M-12 137Q322 88 530 86T710 80M-12 141C272 128 434 84 712 98"/>
+          <path stroke-dasharray="1 4 8 2 3 5" d="M-12 113Q320 86 475 77T710 54M-12 129Q420 81 570 77T710 68"/>
+        </g>
+        <g id="fd-snow" fill="#fff" mask="url(#fd-into-mist)"/>
+      </g>
+      <g class="sunlight">
+        <ellipse cx="678" cy="-10" rx="224" ry="126" fill="url(#fd-morning)"/>
+        <g fill="url(#fd-ray)">
+          <ellipse rx="271" ry="54" transform="translate(572 53) rotate(-33)" opacity=".46"/>
+          <ellipse rx="231" ry="13" transform="translate(539 47) rotate(-24)" opacity=".39"/>
+          <ellipse rx="240" ry="22" transform="translate(548 78) rotate(-34)" opacity=".48"/>
+          <ellipse rx="189" ry="5.6" transform="translate(575 69) rotate(-38)" opacity=".4"/>
+          <ellipse rx="198" ry="16" transform="translate(615 75) rotate(-51)" opacity=".36"/>
+        </g>
+        <ellipse cx="667" cy="-4" rx="83" ry="50" fill="url(#fd-light)"/>
+        <ellipse rx="120" ry="12" transform="translate(571 76) rotate(-4)" fill="url(#fd-morning)" opacity=".61"/>
+        <path d="M525 74l19-1m7-1 24-1m7-.3 11-.7m-93 14 6-1m13-1 14-1m6 0 25-1.4m13-.9 13-.7m-45 11 9-.3m11-.7 16-.6" stroke="#fffef4" fill="none" stroke-width="1.25" stroke-linecap="round" opacity=".8"/>
+      </g>
+    </svg>
+    <div class="signature">FayD <i>·</i> Cinéma</div>
+    <h1 id="archive-title">影史索引</h1>
+    <a class="home" href="./" aria-label="返回个人主页"><img alt="" src="media/cat.svg" width="27" height="27"><span>个人主页</span></a>
+  </header>
+  <canvas id="fg-rain" aria-hidden="true" hidden></canvas>
+  <div class="paper">
+    <p class="epigraph"><i lang="en">my thoughts:</i> <span class="verse"><span>文学和电影是我漫长人生中</span><wbr><span>伴随着阳光、一直在绵延的小雨。</span><span class="sunshower">我的世界在下阳光雨。</span></span></p>
+    <div id="fg-tools">
+      <div class="search">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="6.4"/><path d="m14.8 14.8 5.7 5.7"/></svg>
+        <input id="fg-input" aria-label="搜索电影，支持片名、导演、年份、标签和主题" placeholder="片名、导演、年份、标签…" type="search" enterkeyhint="search" autocomplete="off" maxlength="100">
+        <button id="fg-clear" type="button" aria-label="清空搜索" hidden>×</button>
+      </div>
+      <button type="button" id="fg-edit">选标签</button>
+    </div>
+    <div id="fg-editor" hidden>
+      <button type="button" id="fg-all">全选</button>
+      <button type="button" id="fg-none">仅看已开放</button>
+      <span class="spacer"></span>
+      <button type="button" id="fg-cancel">取消</button>
+      <button type="button" id="fg-save">完成</button>
+    </div>
+    <div class="legend" id="fg-legend">
+      <a class="jump" href="#neo-noir"><span lang="en">Neo-Noir</span> 新黑色电影 <span aria-hidden="true">↗</span></a>
+      <span class="locked"><i class="lock" aria-hidden="true"></i>尚未开放</span>
+    </div>
+    <p id="fg-tip" hidden>选择本机显示的标签。当前仅开放新黑色电影。</p>
+    <div id="fg-index">
+      <canvas id="fg-glass" aria-hidden="true"></canvas>
+      <div id="fg-bands"></div>
+      <section id="fg-notes" hidden aria-label="电影手记">
+        <h2>电影手记</h2><div id="fg-journal"></div>
+      </section>
+    </div>
+    <div id="fg-hits" aria-label="电影候选" hidden></div>
+    <span id="fg-live" class="only-listen" aria-live="polite" aria-atomic="true"></span>
+    <noscript>请启用 JavaScript 浏览电影片单。</noscript>
+  </div>
+</section>
+<article class="noir" id="fg-noir" aria-labelledby="noir-title" hidden>
+  <div class="vista">
+    <a class="return" href="#index"><span aria-hidden="true">←</span> 影史索引</a>
+    <h1 id="noir-title" tabindex="-1"><span lang="en">Neo-Noir</span>新黑色电影</h1>
+  </div>
+  <div class="feature">
+    <p class="intro">新黑色电影延续了经典黑色电影里的犯罪、欲望与宿命感，也改写了侦探寻找真相的规则。在《穆赫兰道》里，两位女子想弄清其中一人是谁。当名字和面孔开始错位，观众也成了侦探。</p>
+    <div class="line-title"><h2>从《穆赫兰道》看起</h2><span id="fg-count"></span></div>
+    <div id="fg-list"></div>
+    <footer><a href="#index">← 影史索引</a><a href="https://www.bfi.org.uk/features/where-begin-neo-noir" rel="noreferrer">延伸阅读 · BFI ↗</a></footer>
+  </div>
+</article>
+<p id="fg-error" role="status" hidden>电影手记暂时无法加载。<button type="button" id="fg-retry">重新加载</button></p>
+</main>
+</body>
+</html>

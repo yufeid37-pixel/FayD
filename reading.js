@@ -2,7 +2,7 @@
   'use strict';
   const $=s=>document.querySelector(s);
   const byId=id=>document.getElementById(id);
-  const brand=$('.brand'), gate=byId('manage'), cinema=byId('cinema');
+  const brand=$('.brand'), gate=byId('manage');
   const root=new URL('./',location.href);
   // A long press only opens navigation. The CMS checks GitHub access before every write.
   let hold,origin,swallowUntil=0;
@@ -11,7 +11,7 @@
   }
   function enter(){
     stopHold();
-    if(!gate.open&&!cinema.open)gate.showModal();
+    if(!gate.open)gate.showModal();
   }
   brand.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button!==0)return;
@@ -38,11 +38,10 @@
     if(e.key==='Enter'&&e.shiftKey){e.preventDefault();enter()}
   });
   byId('leave-manage').onclick=()=>gate.close();
-  byId('close-film').onclick=()=>cinema.close();
-  for(const d of [gate,cinema])d.addEventListener('click',e=>{
-    if(e.target!==d)return;
-    const r=d.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+  gate.addEventListener('click',e=>{
+    if(e.target!==gate)return;
+    const r=gate.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)gate.close();
   });
   const hash=()=>{if(location.hash==='#edit')enter()};
   gate.addEventListener('close',()=>{
@@ -139,7 +138,7 @@
     if(images.length&&(images.length!==photos.length||images.some((src,i)=>photos[i].src!==src)))gallery(images);
   }
   // Returning from the editor can precede publication. Only recheck the small
-  // profile file. Leave the current photo and any open movie review in place.
+  // profile file. Leave the current photo in place.
   let profileRequest=0,lastProfile,checks=[];
   async function checkProfile(){
     const request=++profileRequest;
@@ -161,51 +160,10 @@
     checkProfile();
     checks=[35000,75000].map(delay=>setTimeout(checkProfile,delay));
   }
-  const area=byId('interests'),movie=byId('movies');
-  const sync=()=>{movie.disabled=area.getAttribute('aria-hidden')!=='false'};
+  const area=byId('interests');
+  const sync=()=>{area.inert=area.getAttribute('aria-hidden')!=='false'};
   new MutationObserver(sync).observe(area,{attributes:true,attributeFilter:['aria-hidden']});sync();
-  let films=[],position=0,ticket=0;
-  function showFilm(index){
-    if(!films.length)return;
-    position=(index+films.length)%films.length;
-    const f=films[position],cover=byId('cover'),note=byId('comment');
-    byId('film-name').textContent=f.title;
-    note.textContent=f.note;note.dataset.face=f.face;note.scrollTop=0;
-    $('.reading').dataset.side=f.position;
-    cover.hidden=!f.poster;
-    if(f.poster){
-      cover.alt=f.title+' 海报';cover.onerror=()=>{cover.hidden=true};cover.src=f.poster;
-    }else cover.removeAttribute('src');
-    byId('film-pages').hidden=films.length<=1;
-    byId('page-index').textContent=String(position+1).padStart(2,'0')+' / '+String(films.length).padStart(2,'0');
-    cinema.scrollTop=0;
-  }
-  function setFilms(data){
-    films=(Array.isArray(data?.films)?data.films:[]).map(entry=>({
-      title:clean(entry?.title,160),note:clean(entry?.note,50000),
-      poster:imagePath(entry?.poster),
-      face:['kai','hei'].includes(entry?.face)?entry.face:'song',
-      position:entry?.position==='last'?'last':'first'
-    })).filter(entry=>entry.title);
-    cinema.classList.toggle('catalog',films.length>0);
-    byId('published').hidden=!films.length;$('.coming').hidden=!!films.length;
-    $('.coming p').textContent='影评待续';showFilm(0);
-  }
-  const refreshFilms=()=>{
-    const now=++ticket;
-    load('cinema').then(data=>{if(now===ticket)setFilms(data)}).catch(()=>{
-      if(!films.length)$('.coming p').textContent='影评暂时无法加载，请刷新重试。';
-    });
-  };
-  byId('older').onclick=()=>showFilm(position-1);
-  byId('newer').onclick=()=>showFilm(position+1);
-  cinema.addEventListener('keydown',e=>{
-    if(e.key==='ArrowLeft')showFilm(position-1);
-    if(e.key==='ArrowRight')showFilm(position+1);
-  });
-  movie.onclick=()=>{cinema.showModal();cinema.scrollTop=0};
   document.addEventListener('visibilitychange',watchProfile);
-  window.addEventListener('pageshow',e=>{if(e.persisted){watchProfile();refreshFilms()}});
+  window.addEventListener('pageshow',e=>{if(e.persisted)watchProfile()});
   watchProfile();
-  refreshFilms();
 })();
