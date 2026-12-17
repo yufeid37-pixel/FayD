@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7e6cc">
+  <meta name="description" content="FayD 的文学史索引。从史诗、唐传奇到当代小说，翻阅八个时段的文学与作品。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>FayD · 文学</title>
+  <link rel="icon" href="media/cat.svg">
+  <link rel="stylesheet" href="literature.css">
+  <script src="literary-index.js" defer></script>
+  <script src="literature.js" defer></script>
+</head>
+<body>
+  <h1 class="sr">Literature · 文学</h1>
+  <main class="book" aria-label="文学"><noscript>请开启 JavaScript 以翻阅文学索引。</noscript></main>
+  <div class="sr" role="status" id="announcement"></div>
+  <template id="index-spread">
+    <div class="spread index">
+      <header class="frontispiece">
+        <a class="home" href="index.html" aria-label="返回个人主页">
+          <svg aria-hidden="true" viewBox="0 0 31 14"><path d="M30 7H1m7-6L1 7l7 6"/></svg>个人主页
+        </a>
+        <blockquote>
+          <span class="opening">文学和电影是我漫长人生中<br>伴随着阳光、一直在绵延的小雨。<br></span>我的世界在下阳光雨。
+          <cite>FayD</cite>
+        </blockquote>
+      </header>
+      <section class="page" aria-label="文学目录">
+        <header class="chapter">
+          <span class="script" lang="en" aria-hidden="true">Contents</span>
+          <h2 tabindex="-1">文学总览</h2>
+        </header>
+        <div class="directory"></div>
+      </section>
+    </div>
+  </template>
+  <template id="inner-spread">
+    <article class="spread inside">
+      <section class="introduction" aria-label="流派导读">
+        <button type="button" class="home" data-action="overview">
+          <svg aria-hidden="true" viewBox="0 0 31 14"><path d="M30 7H1m7-6L1 7l7 6"/></svg>文学总览
+        </button>
+        <div class="entry-text">
+          <span class="script" lang="en"></span>
+          <h2 tabindex="-1"></h2>
+          <p class="context"></p>
+          <span class="ornament" aria-hidden="true">❧</span>
+          <p class="guide"></p>
+        </div>
+        <button type="button" data-action="chapter" class="to-chapter"></button>
+      </section>
+      <section class="reading" aria-label="代表作品">
+        <div class="entry-text">
+          <div class="vignette" aria-hidden="true"></div>
+          <h3 class="work"></h3>
+          <p class="author"></p>
+          <p class="question"></p>
+        </div>
+      </section>
+    </article>
+  </template>
+  <template id="pagination">
+    <nav aria-label="文学史翻页">
+      <button class="previous" data-action="previous" type="button" aria-label="上一页">
+        <svg aria-hidden="true" viewBox="0 0 40 15"><path d="M39 7.5H1m8-6-8 6 8 6"/></svg>
+      </button>
+      <span class="folio"></span>
+      <button class="next" data-action="next" type="button" aria-label="下一页">
+        <svg aria-hidden="true" viewBox="0 0 40 15"><path d="M1 7.5h38m-8-6 8 6-8 6"/></svg>
+      </button>
+    </nav>
+  </template>
+  <div id="flights" aria-hidden="true"></div>
+  <!-- Each wing pivots about the thorax. The veins remain attached as it turns. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="pearl" cx="8%" cy="63%" r="90%">
+        <stop stop-color="#acaa9b"/><stop offset=".16" stop-color="#fffbea"/>
+        <stop offset=".38" stop-color="#fff"/><stop offset=".65" stop-color="#f6fdff"/>
+        <stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#e8f0fe"/>
+      </radialGradient>
+      <linearGradient id="silk" x1="0" x2="1" y1="0" y2=".75">
+        <stop stop-color="#a59683"/><stop offset=".48" stop-color="#bac8d5"/>
+        <stop offset="1" stop-color="#ece1cf"/>
+      </linearGradient>
+      <symbol id="fore" viewBox="0 0 100 160">
+        <path d="M1 75C7 55 36 17 76 6Q96 0 95 21C95 35 92 47 88 59Q87 65 82 69Q81 76 74 79Q71 85 64 85Q61 89 53 89L2 82Z" fill="url(#pearl)" stroke="#fff" stroke-width="2"/>
+        <g fill="none" stroke="url(#silk)" stroke-width="1.05" opacity=".85">
+          <path d="M2 76Q22 37 71 13M5 75Q40 36 84 16M5 77Q44 53 91 42M4 79Q48 70 86 60M3 80Q47 83 73 78M43 47Q56 51 54 58Q63 62 58 67Q63 72 59 80"/>
+          <path d="M44 46Q50 27 66 17M49 50Q68 36 92 30M55 58L89 51M59 68L81 70M59 80L63 85"/>
+        </g>
+        <path d="M11 63Q48 15 84 9Q99 8 88 50Q80 20 71 21Q45 24 11 63" fill="#fff" opacity=".66"/>
+        <path d="M85 13Q93 23 85 52Q82 74 64 82" fill="none" stroke="white" stroke-linecap="round" stroke-width="4" stroke-dasharray="1 9"/>
+      </symbol>
+      <symbol id="hind" viewBox="0 0 100 160">
+        <path d="M4 76C28 65 78 63 77 92Q75 103 67 108Q66 119 56 122Q51 133 43 131Q36 141 29 136Q17 142 12 126Q6 110 4 76Z" fill="url(#pearl)" stroke="white" stroke-width="2"/>
+        <g fill="none" stroke="url(#silk)" stroke-width="1.15" opacity=".78">
+          <path d="M4 80Q49 88 75 98M4 80Q43 91 67 109M4 80Q36 95 56 122M4 81Q28 103 43 131M4 81Q20 104 29 136M5 82Q13 104 15 130"/>
+          <path d="M42 88Q45 108 25 112M7 83Q28 89 54 90"/>
+        </g>
+        <path d="M21 130Q47 140 69 98" stroke="white" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 10" fill="none"/>
+      </symbol>
+    </defs>
+  </svg>
+  <template id="butterfly">
+    <span class="butterfly" aria-hidden="true">
+      <span class="side left">
+        <svg class="hind" viewBox="0 0 100 160"><use href="#hind"/></svg>
+        <svg class="fore" viewBox="0 0 100 160"><use href="#fore"/></svg>
+      </span>
+      <span class="side right">
+        <svg class="hind" viewBox="0 0 100 160"><use href="#hind"/></svg>
+        <svg class="fore" viewBox="0 0 100 160"><use href="#fore"/></svg>
+      </span>
+      <svg class="body" viewBox="0 0 200 160">
+        <path fill="none" stroke="#6f5a48" stroke-linecap="round" stroke-width="2" d="M99 63Q94 33 77 24M101 63Q106 35 124 23"/>
+        <g fill="#76634f"><circle cx="77" cy="24" r="2.6"/><circle cx="124" cy="23" r="2.6"/>
+          <path d="M98 68Q88 57 100 55Q112 57 102 68C114 79 103 119 100 124C97 118 86 78 98 68Z"/></g>
+        <path d="M100 61Q97 83 100 108" stroke="#f3eed7" stroke-width="3" fill="none"/>
+      </svg>
+    </span>
+  </template>
+</body>
+</html>

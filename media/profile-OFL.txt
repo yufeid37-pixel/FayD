@@ -1,4 +1,4 @@
-FayD Profile is a subset of Zhuque Fangsong (technical preview 0.212).
+FayD Profile and FayD Paper are subsets of Zhuque Fangsong (technical preview 0.212).
 Source: https://github.com/TrionesType/zhuque
 Copyright 2023 JadeFoci
 
