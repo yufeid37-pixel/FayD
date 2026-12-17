@@ -1,7 +1,10 @@
 {
   "nickname": "FayD",
-  "birthday": "",
-  "zodiac": "",
+  "birthday": "8月15日",
+  "zodiac": "狮子座",
   "personality": "INFJ",
-  "photos": ["/uploads/river-lights.webp", "/uploads/river-night.webp"]
+  "photos": [
+    "/uploads/river-lights.webp",
+    "/uploads/river-night.webp"
+  ]
 }
