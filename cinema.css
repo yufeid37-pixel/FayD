@@ -17,12 +17,12 @@ main .lake,main .noir{
 main *{box-sizing:border-box}
 main [hidden]{display:none!important}
 main .only-listen{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
-main header{position:relative;isolation:isolate;padding:15px var(--pad) 18px}
+main .lake header{position:relative;isolation:isolate;padding:15px var(--pad) 18px}
 main .water{position:absolute;inset:0 0 auto;width:100%;height:200%;z-index:-1;pointer-events:none}
 main .sunlight{opacity:var(--daylight,.76)}
 main .signature{font:400 34px/1.4 var(--hand);color:#46738e;letter-spacing:.01em}
 main .signature i{font:400 19px/1 Georgia,serif;vertical-align:.18em}
-main header h1{font:400 21px/1.42 var(--zh);letter-spacing:.22em;color:var(--ink);margin:1px 0 0 2px}
+main .lake header h1{font:400 21px/1.42 var(--zh);letter-spacing:.22em;color:var(--ink);margin:1px 0 0 2px}
 main #fg-rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 main .paper{position:relative;padding:0 var(--pad) 20px}
 main .epigraph{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;column-gap:14px;margin:0;padding:1px 0 21px 2px;color:#4d748c;font:400 clamp(17.5px,2.63cqi,21px)/1.8 var(--verse,"FayD Ink"),var(--zh);letter-spacing:.03em;line-break:strict}
@@ -86,7 +86,7 @@ main .nothing{padding:23px 0 28px;text-align:center;color:var(--quiet);font-size
  main time .wide{display:none}
  main time .now{font-size:13px}
  main .signature{font-size:31px}
- main header h1{font-size:19px}
+ main .lake header h1{font-size:19px}
  main .tag{font-size:15px;letter-spacing:.035em;padding-inline:3px}
  main .tag[aria-pressed]{padding-left:13px}
  main .entry summary{grid-template-columns:41px minmax(0,1fr) 11px;gap:5px;padding:10px 0}
@@ -110,7 +110,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 main .home{position:absolute;right:var(--pad);top:20px;font-size:15px;letter-spacing:.12em;color:#335873}
 main .home img{opacity:.82;transition:transform .35s}
 main .home:hover img{transform:rotate(-10deg)}
-main .legend,main .locked,main .line-title,main footer{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+main .legend,main .locked{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
 main .legend{font-size:14px;padding-top:4px}
 main .jump{font-size:16px;color:#285f80;gap:10px;letter-spacing:.07em}
 main .jump [lang]{font:400 23px/1.25 var(--hand);letter-spacing:0}
@@ -126,25 +126,6 @@ main .tag[aria-pressed=true]{color:#306884}
 main .entry strong{overflow-wrap:anywhere}
 main #fg-notes{position:relative;margin:28px auto 0}
 main h2{font:400 20px/1.6 var(--zh);margin:0;color:#365f79;letter-spacing:.06em}
-main .noir{background:linear-gradient(#eaf5fb,#f5fbfe 38%,#e9f4fa);--margin:clamp(22px,7cqi,68px)}
-main .vista{height:clamp(250px,34cqi,300px);position:relative;isolation:isolate;padding:16px var(--margin);color:#254866}
-main .vista:before{position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(90deg,#ecf7ffc7 0%,#e8f3fb69 30%,transparent 58%),url("media/noir.svg") no-repeat right center/cover;mask-image:linear-gradient(#000 72%,transparent);-webkit-mask-image:linear-gradient(#000 72%,transparent)}
-main .return{font-size:15px;letter-spacing:.13em}
-main #noir-title{font:400 26px/1.5 var(--zh);letter-spacing:.19em;margin:24px 0 0;color:#274e6c;outline:none}
-main #noir-title span{display:block;font:400 clamp(52px,8cqi,70px)/1.3 var(--hand);letter-spacing:normal}
-main .feature{padding:0 var(--margin) 22px}
-main .intro{margin:-6px 0 24px;position:relative;line-height:2.05;font-size:17px;letter-spacing:.045em;color:#42637b;text-wrap:pretty}
-main .line-title{padding:8px 0 12px;gap:12px}
-main .line-title:after{content:"";height:1px;flex:1;background:var(--line)}
-main .line-title span{font-size:14px;order:1}
-main .noir summary{padding:16px 2px}
-main .noir .entry strong{font-size:21px;color:#315a76}
-main .noir .entry small{font-size:15px;margin-top:3px}
-main .noir .entry time{font-size:19px}
-main .noir .entry[open]{padding-bottom:6px}
-main .noir .extra em{font-size:26px}
-main .lens{margin:0;max-width:36em;font:400 16px/1.95 var(--zh);letter-spacing:.035em;color:#456681}
-main footer{margin-top:25px;font-size:14px}
 main .reading{display:flex;gap:22px;margin:17px 0 24px;align-items:start}
 main .reading[data-side="last"]{flex-direction:row-reverse}
 main .reading img{max-width:35%;max-height:430px;height:auto;object-fit:contain;border-radius:4px}
@@ -166,14 +147,6 @@ main #fg-retry{color:#205b7e;text-decoration:underline;min-height:44px}
  main .locked{font-size:13px;gap:5px}
  main #fg-editor{gap:8px}
  main .era time:has(.century){font-size:12px;letter-spacing:-.03em;gap:1px}
- main .vista{height:234px;padding-top:9px}
- main .vista:before{background:linear-gradient(90deg,#ecf7fff2,#ecf7ffbf 33%,transparent 81%),url("media/noir.svg") 89% center/cover}
- main #noir-title{font-size:23px;margin-top:19px}
- main .intro{font-size:16px;margin:0 0 16px}
- main .line-title h2{font-size:17px}
- main .noir .entry strong{font-size:18px}
- main .noir .entry time{font-size:16px}
- main .noir .extra em{font-size:23px}
  main .reading{flex-direction:column;gap:16px}
  main .reading[data-side="last"]{flex-direction:column-reverse}
  main .reading img{max-width:80%;margin:auto}

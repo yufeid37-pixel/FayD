@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#edf8fe">
-  <meta name="description" content="FayD 的影史索引与电影手记。从《穆赫兰道》走进新黑色电影。">
+  <meta name="description" content="FayD 的影史索引与电影手记。新黑色电影的源流、代表作品与我的观影。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <title>FayD · 影史索引</title>
   <link rel="icon" href="media/cat.svg">
   <link rel="preload" href="media/fayd-hand.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="cinema.css">
-  <script src="cinema.js" defer></script>
+  <link rel="stylesheet" href="cinema.css?v=window1">
+  <link rel="stylesheet" href="noir.css?v=window1">
+  <script src="cinema.js?v=window1" defer></script>
 </head>
 <body>
 <main id="cinema">
@@ -112,17 +113,91 @@
     <noscript>请启用 JavaScript 浏览电影片单。</noscript>
   </div>
 </section>
-<article class="noir" id="fg-noir" aria-labelledby="noir-title" hidden>
-  <div class="vista">
-    <a class="return" href="#index"><span aria-hidden="true">←</span> 影史索引</a>
-    <h1 id="noir-title" tabindex="-1"><span lang="en">Neo-Noir</span>新黑色电影</h1>
-  </div>
-  <div class="feature">
-    <p class="intro">新黑色电影延续了经典黑色电影里的犯罪、欲望与宿命感，也改写了侦探寻找真相的规则。在《穆赫兰道》里，两位女子想弄清其中一人是谁。当名字和面孔开始错位，观众也成了侦探。</p>
-    <div class="line-title"><h2>从《穆赫兰道》看起</h2><span id="fg-count"></span></div>
-    <div id="fg-list"></div>
-    <footer><a href="#index">← 影史索引</a><a href="https://www.bfi.org.uk/features/where-begin-neo-noir" rel="noreferrer">延伸阅读 · BFI ↗</a></footer>
-  </div>
+<article class="noir" id="fg-noir" hidden aria-label="FayD 的电影手记 · 新黑色电影" lang="zh-CN">
+ <div class="history">
+ <div class="air" aria-hidden="true">
+  <div class="print dusk"></div><div class="print glass"></div><div class="vignette"></div>
+ </div>
+ <div class="shower" aria-hidden="true"></div>
+ <section class="sky" aria-labelledby="fd-genre">
+   <header>
+     <div class="mark"><span class="name">FayD</span><span class="gem"></span><span class="cinema" lang="fr">Cinéma</span><a class="return" href="#index">← 影史索引</a></div>
+     <h1 id="fd-genre" tabindex="-1"><span class="latin" lang="en">Neo-Noir</span><span class="chinese">新黑色电影</span></h1>
+   </header>
+   <div class="begin still">
+     <h2 class="chapter"><span class="number">01</span><span class="silk" aria-hidden="true"></span>派别介绍</h2>
+     <blockquote>
+       <p>“凡是在经典黑色电影时期之后拍摄、兼具黑色电影主题与气质的影片，都可称为‘新黑色电影’。”</p>
+       <div class="credit">译自 <i lang="en">Mark T. Conard</i>, 2007, p. 2 <sup>[1]</sup></div>
+     </blockquote>
+   </div>
+ </section>
+ <section class="window" aria-label="新黑色电影的特征与渊源">
+   <div class="still">
+     <h3 class="sub">兴起与背景<span class="en" lang="en">Origins</span></h3>
+     <p>在罗伯特·阿内特的电影史分期中，20 世纪 60 年代至 70 年代初是一个过渡期。最初一批新黑色电影问世时，经典黑色电影仍在拍摄。<sup>[2]</sup></p>
+     <p>1968 年，好莱坞以分级制取代《电影制作守则》。电影人有了更大的叙事自由，银幕上的罪犯也可能逃脱惩罚。<sup>[1, 3]</sup></p>
+   </div>
+   <div class="still">
+     <h3 class="sub">光影与叙事<span class="en" lang="en">Style</span></h3>
+     <p>康纳德指出，新黑色电影可以舍弃黑白摄影和强烈的明暗对照，仍保留人物的疏离感、悲观情绪和善恶难辨的困境。<sup>[1]</sup></p>
+     <p>《唐人街》把洛杉矶的罪恶置于南加州耀眼的阳光下。私家侦探受雇调查一桩婚外情，却卷入了争夺城市供水权的斗争。<sup>[3]</sup></p>
+   </div>
+   <div class="still">
+     <h3 class="sub">流派之间<span class="en" lang="en">Echoes</span></h3>
+     <p>法国新浪潮导演戈达尔在《阿尔法城》（1965）中，把黑色电影里的硬汉侦探带进了科幻世界。<sup>[4]</sup></p>
+     <p>《银翼杀手》（1982）也借用了侦探片的叙事结构。德卡德奉命追捕复制人，他自己的身份却始终是个谜。<sup>[5]</sup></p>
+   </div>
+ </section>
+ <aside class="sources" aria-label="派别介绍的文献出处">
+   <button class="sources-toggle" type="button" aria-expanded="false" aria-controls="fd-bib">原文与出处<span class="en" lang="en">Sources</span></button>
+   <div class="references" id="fd-bib" hidden>
+     <p class="original" lang="en">“The term neo-noir describes any film coming after the classic noir period that contains noir themes and the noir sensibility.”</p>
+     <ol>
+       <li>Mark T. Conard, <a href="https://www.jstor.org/stable/j.ctt2jcts3.4" rel="noopener noreferrer" target="_blank">“Introduction,”</a> <em>The Philosophy of Neo-Noir</em>. University Press of Kentucky, 2007, pp. 1–4. 定义及美学特征见第 2 页。</li>
+       <li>Robert Arnett, <a href="https://link.springer.com/chapter/10.1007/978-3-030-43668-1_2" rel="noopener noreferrer" target="_blank">“Transitional Noir, 1960s–Early 1970s,”</a> <em>Neo-Noir as Post-Classical Hollywood Cinema</em>. Palgrave Macmillan, 2020, pp. 23–43. 分期据出版社公开的章节摘要。</li>
+       <li>Paul O’Callaghan, <a href="https://www.bfi.org.uk/features/where-begin-neo-noir" rel="noopener noreferrer" target="_blank">“Where to begin with neo-noir.”</a> 英国电影协会（BFI），2016 年。另参见 BFI 的 <a href="https://www.bfi.org.uk/film/991533a0-fad3-5d39-a5e2-9c77ba46d83f/chinatown" rel="noopener noreferrer" target="_blank"><em>Chinatown</em></a>（1974）影片介绍。</li>
+       <li>Adam Nayman, <a href="https://www.criterion.com/current/posts/7469-the-same-old-song-a-guide-to-neonoir" rel="noopener noreferrer" target="_blank">“The Same Old Song: A Guide to Neonoir.”</a> The Criterion Collection, 2021. 参见《阿尔法城》与早期作品的讨论。</li>
+       <li>英国电影协会（BFI），<a href="https://www.bfi.org.uk/film/ec064a2a-f7a8-536a-afa2-ed076aad151f/blade-runner" rel="noopener noreferrer" target="_blank"><em>Blade Runner</em></a>（1982）影片介绍。参见侦探叙事与身份问题。</li>
+     </ol>
+   </div>
+ </aside>
+ <section class="reels" aria-labelledby="fd-representatives">
+   <div class="still">
+     <h3 class="sub" id="fd-representatives">代表导演与作品<span class="en" lang="en">Films</span></h3>
+     <div class="film-strip">
+       <div class="track">
+        <svg class="thread" viewBox="0 0 10 240" preserveAspectRatio="none" aria-hidden="true">
+         <defs><linearGradient id="fd-glass" x2="0" y2="1"><stop stop-color="#e4eeff" stop-opacity="0"/><stop offset=".19" stop-color="#d3e7ff" stop-opacity=".85"/><stop offset=".53" stop-color="#93b2de" stop-opacity=".55"/><stop offset=".81" stop-color="#f8e6d7" stop-opacity=".85"/><stop offset="1" stop-color="#e4eeff" stop-opacity="0"/></linearGradient></defs>
+         <path d="M5 0Q5 24 2.8 28Q1 30 3.5 34C5 41 5 79 3.4 86Q.5 90 3.4 94C5 101 5 136 3.4 146Q1 150 3.5 154C5 161 5 199 3.4 206Q.5 210 3.4 214Q5 219 5 240Q5 219 6.6 214Q9.5 210 6.6 206C5 199 5 161 6.5 154Q9 150 6.6 146C5 136 5 101 6.6 94Q9.5 90 6.6 86C5 79 5 41 6.5 34Q9 30 7.2 28Q5 24 5 0" fill="url(#fd-glass)"/>
+        </svg>
+        <button type="button" data-slug="long-goodbye" aria-controls="fd-film-note" aria-pressed="false"><span class="year">1973</span><span class="dot"></span><span class="film">漫长的告别</span><span class="director">罗伯特·奥特曼</span><span class="arrow"></span></button>
+        <button type="button" data-slug="chinatown" aria-controls="fd-film-note" aria-pressed="true"><span class="year">1974</span><span class="dot"></span><span class="film">唐人街</span><span class="director">罗曼·波兰斯基</span><span class="arrow"></span></button>
+        <button type="button" data-slug="blade-runner" aria-controls="fd-film-note" aria-pressed="false"><span class="year">1982</span><span class="dot"></span><span class="film">银翼杀手</span><span class="director">雷德利·斯科特</span><span class="arrow"></span></button>
+        <button type="button" data-slug="mulholland-drive" aria-controls="fd-film-note" aria-pressed="false"><span class="year">2001</span><span class="dot"></span><span class="film">穆赫兰道</span><span class="director">大卫·林奇</span><span class="arrow"></span></button>
+       </div>
+       <div class="closeup" id="fd-film-note" aria-live="polite" aria-atomic="true"><span class="en" lang="en">Chinatown</span><p>侦探受雇调查婚外情，却查到了洛杉矶的水权交易。</p></div>
+     </div>
+   </div>
+ </section>
+ </div>
+ <section class="review" aria-labelledby="fd-reviews">
+   <div class="air" aria-hidden="true"><div class="print"></div><div class="vignette"></div></div>
+   <div class="still">
+    <h2 class="chapter" id="fd-reviews"><span class="number">02</span><span class="silk" aria-hidden="true"></span>我的观影</h2>
+   </div>
+   <div id="fg-sample" data-slug="mulholland-drive">
+    <h3 class="movie-title"><span class="en" lang="en">Mulholland Dr.</span><span class="cn">穆赫兰道</span><span class="director">2001　大卫·林奇</span></h3>
+   <div class="street-gap" aria-hidden="true"></div>
+   <div class="still journal">
+    <div class="sub"><span class="en" lang="en">My thoughts</span>影评示例</div>
+    <p>寂静剧院里，歌手倒下了，歌声还在。</p>
+    <p>忽然想到，人醒了以后，梦会不会也这样，在空房间里独自唱完最后一句？</p>
+   </div>
+   </div>
+   <div id="fg-list"></div>
+ </section>
+ <nav class="tail" aria-label="返回导航"><a href="#index">← 影史索引</a><a href="./">个人主页 ↗</a></nav>
 </article>
 <p id="fg-error" role="status" hidden>电影手记暂时无法加载。<button type="button" id="fg-retry">重新加载</button></p>
 </main>

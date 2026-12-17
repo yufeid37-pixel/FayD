@@ -315,13 +315,19 @@ el('save').onclick=()=>finish(true);el('cancel').onclick=()=>finish(false);
 const classics=[
  {slug:'mulholland-drive',title:'穆赫兰道',english:'Mulholland Dr.',year:'2001',director:'大卫·林奇',
   keys:'梦境 身份 好莱坞 悬疑 心理惊悚 洛杉矶 失忆大道 穆荷兰大道 穆荷蘭大道 David Lynch Mulholland Drive 蓝盒子',
-  lens:'一把蓝钥匙，两段人生。留意同一张面孔第二次出现时，它和周围人的关系发生了什么变化。'},
+  lens:'在好莱坞的梦里，寻找一个人，渐渐变成了辨认自己。'},
  {slug:'blue-velvet',title:'蓝丝绒',english:'Blue Velvet',year:'1986',director:'大卫·林奇',
   keys:'小镇 犯罪 心理惊悚 悬疑 欲望 蓝色天鹅绒 David Lynch',
   lens:'镜头从白栅栏和红玫瑰移向草丛里的昆虫。这个小镇的秘密，早在第一场戏里就有了声音。'},
  {slug:'chinatown',title:'唐人街',english:'Chinatown',year:'1974',director:'罗曼·波兰斯基',
   keys:'悬疑 犯罪 侦探 洛杉矶 Roman Polanski',
-  lens:'私家侦探从一桩婚外情查起，线索却通往洛杉矶的水源。看看那些最可疑的事，有多少发生在大白天。'}
+  lens:'侦探受雇调查婚外情，却查到了洛杉矶的水权交易。'},
+ {slug:'long-goodbye',title:'漫长的告别',english:'The Long Goodbye',year:'1973',director:'罗伯特·奥特曼',
+  keys:'侦探 马洛 洛杉矶 罗伯特·阿尔特曼 Robert Altman 雷蒙德·钱德勒',
+  lens:'马洛深夜送朋友去墨西哥，回家时，警探已在等他。'},
+ {slug:'blade-runner',title:'银翼杀手',english:'Blade Runner',year:'1982',director:'雷德利·斯科特',
+  keys:'科幻 复制人 德卡德 洛杉矶 Ridley Scott 银翼杀手1982',
+  lens:'追捕复制人的侦探，凭什么确信自己是人？'}
 ];
 const tidy=(value,limit=160)=>typeof value==='string'?Array.from(value.trim()).slice(0,limit).join(''):'';
 function posterPath(path){
@@ -338,7 +344,7 @@ function catalogue(entries){
  for(const entry of entries){
    const title=tidy(entry?.title);
    if(!title)continue;
-   const year=tidy(entry.year,4);
+   const year=tidy(String(entry.year??''),4);
    const original=films.find(f=>f.lens&&!f.personal&&(!year||year===f.year)&&
      [f.title,f.english,...(f===films[0]?['Mulholland Drive','穆荷兰大道','失忆大道']:[])].some(n=>normalize(n)===normalize(title)));
    const f=original||{title,noir:entry.genre==='neo-noir',slug:'journal-'+films.length};
@@ -359,26 +365,26 @@ function catalogue(entries){
  return films;
 }
 let records=catalogue([]),lastData='[]',request=0;
-function film(f,inGenre=false){
+function personalContent(f){
+ const personal=node('div','reading');personal.dataset.side=f.position;
+ if(f.poster){
+   const img=new Image();img.alt=f.title+' 海报';img.loading='lazy';img.onerror=()=>img.remove();img.src=f.poster;
+   personal.append(img);
+ }
+ if(f.note){
+   const copy=node('div','note',f.note);copy.dataset.face=f.face;personal.append(copy);
+ }
+ return personal;
+}
+function film(f){
  const d=node('details','entry'),head=node('summary'),txt=node('span');
  d.dataset.slug=f.slug;
  txt.append(node('strong','',f.title),node('small','',[f.director,f.note?'有手记':''].filter(Boolean).join(' · ')));
  head.append(node('time','',f.year||'—'),txt);
  const info=node('div','extra');
  if(f.english)info.append(node('em','',f.english));
- if(inGenre&&f.lens)info.append(node('p','lens',f.lens));
- if(f.poster||f.note){
-   const personal=node('div','reading');personal.dataset.side=f.position;
-   if(f.poster){
-     const img=new Image();img.alt=f.title+' 海报';img.loading='lazy';img.onerror=()=>img.remove();img.src=f.poster;
-     personal.append(img);
-   }
-   if(f.note){
-     const copy=node('div','note',f.note);copy.dataset.face=f.face;personal.append(copy);
-   }
-   info.append(personal);
- }
- if(!inGenre&&f.noir){
+ if(f.poster||f.note)info.append(personalContent(f));
+ if(f.noir){
    const link=node('a','more','新黑色电影 ↗');link.href='#neo-noir/'+f.slug;info.append(link);
  }else if(!info.childNodes.length)info.append(node('span','',f.keys||'暂无手记'));
  d.append(head,info);return d;
@@ -399,11 +405,81 @@ function findMovies(){
 function clear(){search.value='';findMovies();search.focus({preventScroll:true})}
 el('clear').onclick=clear;
 search.oninput=e=>{if(!e.isComposing)findMovies()};search.oncompositionend=findMovies;
+
+// The four reference films and the owner's CMS entries are separate collections.
+const noir=el('noir'),sample=el('sample'),reviews=el('list');
+const track=noir.querySelector('.track'),choices=[...track.querySelectorAll('button')];
+const closeup=noir.querySelector('.closeup'),sources=noir.querySelector('.sources-toggle');
+const bibliography=noir.querySelector('.references');
+sources.onclick=()=>{
+ bibliography.hidden=!bibliography.hidden;
+ sources.setAttribute('aria-expanded',String(!bibliography.hidden));
+};
+function selectFilm(slug,animate=false){
+ const f=records.find(item=>item.slug===slug&&item.lens);
+ if(!f)return;
+ const from=choices.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+ const to=choices.findIndex(b=>b.dataset.slug===slug);
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.slug===slug)));
+ closeup.querySelector('.en').textContent=f.english;
+ closeup.querySelector('p').textContent=f.lens;
+ if(animate&&!reduce.matches&&from!==to){
+   track.querySelector('.runlet')?.remove();
+   if(from>=0&&to>=0){
+     const drop=node('i','runlet');drop.setAttribute('aria-hidden','true');
+     drop.style.setProperty('--start',(from+.5)*100/choices.length+'%');
+     drop.style.setProperty('--finish',(to+.5)*100/choices.length+'%');
+     drop.addEventListener('animationend',()=>drop.remove(),{once:true});
+     track.append(drop);
+   }
+   closeup.classList.remove('turn');
+   void closeup.offsetWidth;
+   closeup.classList.add('turn');
+ }
+}
+choices.forEach(b=>b.onclick=()=>selectFilm(b.dataset.slug,true));
+function review(f){
+ const wrapper=node('section','personal-film');
+ wrapper.dataset.slug=f.slug;
+ const title=node('h3','movie-title');
+ if(f.english){
+   const name=node('span','en',f.english);name.lang='en';title.append(name);
+ }
+ title.append(node('span','cn',f.title),node('span','director',[f.year,f.director].filter(Boolean).join('　')));
+ wrapper.append(title,personalContent(f));
+ return wrapper;
+}
+function setupNoir(){
+ const shower=noir.querySelector('.shower');
+ function fit(){shower.style.setProperty('--drop',shower.offsetHeight+27+'px')}
+ for(let i=0;i<73;i++){
+   const streak=node('i'),depth=Math.random();
+   streak.style.setProperty('--x',random(0,137)+'%');
+   streak.style.setProperty('--length',7+depth*21+'px');
+   streak.style.setProperty('--opacity',.14+depth*.48);
+   streak.style.setProperty('--duration',9-depth*5+'s');
+   streak.style.setProperty('--delay',-Math.random()*12+'s');
+   shower.append(streak);
+ }
+ fit();
+ if('ResizeObserver' in window)new ResizeObserver(fit).observe(shower);
+ if('IntersectionObserver' in window){
+   const reveal=new IntersectionObserver(entries=>{
+     for(const entry of entries){
+       if(!entry.isIntersecting||entry.intersectionRatio<.09||noir.hidden)continue;
+       if(!reduce.matches)entry.target.classList.add('unfold');
+       reveal.unobserve(entry.target);
+     }
+   },{threshold:[.09]});
+   noir.querySelectorAll('.still').forEach(part=>reveal.observe(part));
+ }
+}
+let noirReady=false;
 function showFilms(){
  const open=new Set([...root.querySelectorAll('details[open]')].map(d=>d.dataset.slug));
- const list=el('list'),noir=records.filter(f=>f.noir);
- list.replaceChildren(...noir.map(f=>film(f,true)));
- el('count').textContent=noir.length+' 部';
+ const writing=records.filter(f=>f.noir&&f.personal);
+ reviews.replaceChildren(...writing.map(review));
+ sample.hidden=writing.length>0;
  el('journal').replaceChildren(...records.filter(f=>f.personal).map(f=>film(f)));
  findMovies();
  for(const d of root.querySelectorAll('details'))if(open.has(d.dataset.slug))d.open=true;
@@ -418,7 +494,10 @@ async function refresh(){
    const entries=data.films??[];
    if(!Array.isArray(entries))throw Error();
    const text=JSON.stringify(entries);
-   if(text!==lastData){records=catalogue(entries);showFilms();lastData=text}
+   if(text!==lastData){
+     records=catalogue(entries);showFilms();lastData=text;
+     if(location.hash.startsWith('#neo-noir/')&&noir.hidden)route();
+   }
    el('error').hidden=true;
  }catch{if(seq===request)el('error').hidden=false}
 }
@@ -429,15 +508,19 @@ function route(){
  const isNoir=location.hash==='#neo-noir'||(location.hash.startsWith('#neo-noir/')&&records.some(f=>f.noir&&f.slug===slug));
  if(draft)finish(false);
  if(isNoir&&!surface.hidden){scrollAt=scrollY;source=document.activeElement}
- surface.hidden=isNoir;el('noir').hidden=!isNoir;
+ surface.hidden=isNoir;noir.hidden=!isNoir;
+ document.querySelector('meta[name=theme-color]').content=isNoir?'#142f3e':'#edf8fe';
  document.title=isNoir?'新黑色电影 · FayD':'FayD · 影史索引';
  if(isNoir){
    rest();
-   const films=[...el('list').children];
-   const selected=films.find(d=>d.dataset.slug===slug)||films[0];
-   films.forEach(d=>d.open=d===selected);
-   window.scrollTo(0,0);
-   document.getElementById('noir-title').focus({preventScroll:true});
+   if(!noirReady){setupNoir();noirReady=true}
+   selectFilm(slug||'chinatown');
+   const target=slug&&[sample,...reviews.children].find(d=>!d.hidden&&d.dataset.slug===slug);
+   const heading=target?.querySelector('h3')||document.getElementById(slug?'fd-representatives':'fd-genre');
+   heading.tabIndex=-1;
+   heading.focus({preventScroll:true});
+   if(slug)heading.scrollIntoView({block:'start'});
+   else window.scrollTo(0,0);
  }else{
    scheduleGlass();
    if(source?.isConnected)source.focus({preventScroll:true});
